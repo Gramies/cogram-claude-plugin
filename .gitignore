@@ -1,0 +1,31 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Node (in case anyone npm-installs during dev)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm/
+.pnpm-store/
+
+# Env files (the plugin uses the keychain, but never commit accidental copies)
+.env
+.env.*
+*.local
+
+# Claude Code local state
+.claude/settings.local.json
+
+# Build / scratch
+dist/
+build/
+.tmp/
+*.log

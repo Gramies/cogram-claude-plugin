@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "breeth",
+  "description": "Official Breeth plugin for Claude Code. Adds the Breeth memory layer as an MCP server.",
+  "owner": {
+    "name": "Breeth",
+    "email": "support@thebreeth.com"
+  },
+  "plugins": [
+    {
+      "name": "breeth",
+      "source": "./",
+      "description": "Hosted Breeth memory MCP server for Claude Code. Stores and recalls context across sessions.",
+      "homepage": "https://thebreeth.com",
+      "repository": "https://github.com/Gramies/cogram-claude-plugin",
+      "license": "MIT",
+      "category": "memory",
+      "keywords": ["memory", "mcp", "context", "rag"],
+      "author": {
+        "name": "Breeth",
+        "email": "support@thebreeth.com"
+      }
+    }
+  ]
+}
