@@ -33,5 +33,5 @@ To submit, fork the aggregator's repo, add an entry to its `.claude-plugin/marke
 - [ ] Tag a release: `git tag v0.1.0 && git push origin v0.1.0`.
 - [ ] Set `"version": "0.1.0"` in `.claude-plugin/plugin.json` when you are happy locking it down (the manifest currently omits `version` so the commit SHA acts as the version; this is the recommended approach during early iteration).
 - [ ] Update thebreeth.com install docs to reference the public repo.
-- [ ] Smoke test from a clean machine: `/plugin marketplace add Gramies/cogram-claude-plugin` then `/plugin install breeth@breeth`, paste a real `ck_live_` key, then ask Claude "what Breeth tools do you have?".
+- [ ] Smoke test from a clean machine: `/plugin marketplace add Gramies/cogram-claude-plugin` then `/plugin install breeth@breeth`, run `/mcp` and sign in to breeth, then ask Claude "which Breeth spaces am I in?".
 - [ ] Optional: open PRs against community aggregators.

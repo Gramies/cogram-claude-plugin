@@ -1,42 +1,28 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "breeth",
-  "description": "Breeth memory layer for Claude Code. Adds a hosted MCP server so Claude can store and recall context across sessions.",
+  "description": "Shared memory for your team's AI. Save notes to your private My Space, recall team decisions with their reasons, propose new ones and review drafts, from Claude Code.",
   "author": {
     "name": "Breeth",
     "email": "support@thebreeth.com",
     "url": "https://thebreeth.com"
   },
   "homepage": "https://thebreeth.com",
+  "privacyPolicyUrl": "https://thebreeth.com/legal/privacy",
   "repository": "https://github.com/Gramies/cogram-claude-plugin",
   "license": "MIT",
   "keywords": [
     "breeth",
     "memory",
     "mcp",
-    "context",
-    "rag",
+    "team",
+    "decisions",
     "agent-memory"
   ],
-  "userConfig": {
-    "api_key": {
-      "type": "string",
-      "title": "Breeth API key",
-      "description": "Your Breeth API key (starts with ck_live_). Get one at https://thebreeth.com after signing up.",
-      "sensitive": true,
-      "required": true
-    }
-  },
   "mcpServers": {
     "breeth": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "mcp-remote",
-        "https://mcp.thebreeth.com/mcp",
-        "--header",
-        "Authorization: Bearer ${user_config.api_key}"
-      ]
+      "type": "http",
+      "url": "https://mcp.thebreeth.com/mcp"
     }
   }
 }

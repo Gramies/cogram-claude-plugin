@@ -1,6 +1,6 @@
 # Breeth for Claude Code
 
-The official [Breeth](https://thebreeth.com) plugin for Claude Code. Adds a hosted memory layer to your Claude Code session via an MCP server, so Claude can store and recall context across sessions.
+The official [Breeth](https://thebreeth.com) plugin for Claude Code. Breeth is shared memory for your team's AI: a private My Space for each person, and team spaces that hold what the team has agreed, each decision with the reason behind it.
 
 ## Install
 
@@ -11,66 +11,71 @@ In Claude Code (CLI or VS Code extension), run:
 /plugin install breeth@breeth
 ```
 
-On install, Claude Code prompts you for your Breeth API key. Paste a key that starts with `ck_live_`. The key is stored in your system keychain, never in `settings.json`, and never synced to git.
+Then sign in:
 
-That is the entire install. The Breeth MCP server starts automatically when the plugin is enabled.
+1. Run `/mcp`.
+2. Pick **breeth** and choose to sign in.
+3. Approve the connection in the Breeth page that opens in your browser.
 
-## Get a Breeth API key
+There is no API key to paste. Claude Code keeps the sign-in and refreshes it on its own.
 
-1. Sign up at https://thebreeth.com.
-2. Open the dashboard, go to Settings, then API keys.
-3. Create a key. It starts with `ck_live_`. Copy it.
-4. Paste it into the prompt that fires when the plugin is enabled, or run `/breeth-login` to set it later.
+No account yet? Sign up at https://thebreeth.com.
+
+## What Claude can do
+
+| Tool | What it does |
+|---|---|
+| `recall` | Search your My Space and every team space you can read |
+| `my_spaces` | Your spaces and what you can do in each |
+| `drafts` | Drafts waiting for your review |
+| `save` | Save a note to your private My Space |
+| `propose` | Propose a decision, rule or commitment to a team space, with its why |
+| `decide` | Approve or reject a draft, if you're allowed to in that space |
+| `forget` | Forget a note or fact you saved |
+
+The server also offers two commands, **breeth-capture** (turn notes into proposals) and **breeth-catch-up** (what changed in your spaces). Every field is in the [tool reference](https://docs.thebreeth.com/docs/mcp/tools).
 
 ## Commands
 
-- `/breeth-login` — set or rotate your Breeth API key.
-- `/breeth-help` — getting-started overview.
-
-You can also ask Claude things like "what Breeth tools do you have?" to see the live tool list exposed by the MCP server.
+- `/breeth:breeth-login`: sign in, sign out or switch account.
+- `/breeth:breeth-help`: getting-started overview.
 
 ## How it works
 
-The plugin declares a single MCP server in `.claude-plugin/plugin.json`:
+The plugin declares one remote MCP server in `.claude-plugin/plugin.json`:
 
 ```json
 {
   "mcpServers": {
     "breeth": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "mcp-remote",
-        "https://mcp.thebreeth.com/mcp",
-        "--header",
-        "Authorization: Bearer ${user_config.api_key}"
-      ]
+      "type": "http",
+      "url": "https://mcp.thebreeth.com/mcp"
     }
   }
 }
 ```
 
-`mcp-remote` is the standard shim for connecting a stdio-based MCP client to a remote streamable HTTP MCP server. Your API key is interpolated in via Claude Code's `userConfig` substitution, so it never lands in plain text on disk.
+Claude Code connects to it directly over streamable HTTP and signs in with OAuth. Nothing runs on your machine, and the plugin needs no Node.js.
+
+Claude acts as you, with your access in each space. Team spaces change only through review: Claude proposes, and a Lead, Manager or Admin of the space approves. Nobody, Admins included, can read another person's My Space.
 
 ## Requirements
 
-- Claude Code (CLI or VS Code extension), recent enough to support plugins. The plugin manifest format requires the `.claude-plugin/` layout and `userConfig` substitution, which are documented in the current [Plugins reference](https://code.claude.com/docs/en/plugins-reference).
-- Node.js 18 or later, available on your PATH as `npx`. The plugin uses `npx` to run `mcp-remote`.
+Claude Code recent enough to support plugins and remote HTTP MCP servers. See the [plugins reference](https://code.claude.com/docs/en/plugins-reference).
 
 ## Troubleshooting
 
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
-| Breeth tools do not appear | Plugin not enabled or API key missing | Run `/plugin`, verify Breeth is enabled, then `/breeth-login` |
-| 401 from `mcp.thebreeth.com` | Key revoked or mistyped | Rotate key in dashboard, run `/breeth-login` |
-| `command not found: npx` | Node.js not installed | Install Node 18+ from nodejs.org or your package manager |
-| Plugin loads but server crashes | `mcp-remote` fetch failed | Run `claude --debug` and check the MCP startup section |
+| Breeth tools don't appear | Not signed in | Run `/mcp`, pick **breeth**, sign in |
+| `unauthorized` | Sign-in removed or expired | Run `/mcp` and sign in again |
+| `spaces_off` | Team spaces not switched on for your workspace | `save` and `recall` still work; ask your Admin |
 
-Run `claude --debug` to see plugin loading and MCP server startup output.
+Run `claude --debug` to see MCP connection output.
 
 ## Privacy and data handling
 
-The MCP server runs on Breeth's infrastructure at `https://mcp.thebreeth.com/mcp`. Every tool call sent through this plugin is metered against your Breeth account. Your API key is sent only to that endpoint and is stored locally in your OS keychain.
+The MCP server runs on Breeth's infrastructure at `https://mcp.thebreeth.com/mcp`. Tool calls count toward your Breeth workspace's usage. See the [privacy policy](https://thebreeth.com/legal/privacy).
 
 ## Uninstall
 
@@ -79,15 +84,8 @@ The MCP server runs on Breeth's infrastructure at `https://mcp.thebreeth.com/mcp
 /plugin marketplace remove breeth
 ```
 
-The keychain entry for your API key is deleted automatically when the plugin is uninstalled from its last scope. Use `--keep-data` on uninstall if you want to keep it.
+To revoke the connection on Breeth's side too, open https://www.thebreeth.com/app, go to **Connect your AI**, and choose **Disconnect** next to Claude Code.
 
 ## License
 
 MIT. See [LICENSE](LICENSE).
-
-## TODOs and uncertain spec items
-
-These are points where the public Claude Code plugin spec leaves room for interpretation. See [RESEARCH_NOTES.md](RESEARCH_NOTES.md) for the full audit.
-
-- The plugin assumes the `npx mcp-remote` shim is the right way to connect to a streamable HTTP MCP server from a plugin. If Claude Code ships native remote-MCP support (e.g. a `"type": "http"` field), we should switch to that and drop the Node dependency.
-- Slash commands ship under the plugin's namespace. The skills doc documents `plugin-name:skill-name`; for commands the exact resolved form should be `/breeth:breeth-login`, but Claude Code typically lets you type the unqualified form as long as there are no collisions. If you see the unqualified form fail, use the namespaced form.

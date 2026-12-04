@@ -29,3 +29,4 @@ dist/
 build/
 .tmp/
 *.log
+.playwright-mcp/

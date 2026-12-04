@@ -1,43 +1,33 @@
 ---
-description: Configure your Breeth API key for this Claude Code session.
+description: Sign in to Breeth so Claude Code can use your memory.
 disable-model-invocation: true
 ---
 
-The Breeth plugin reads your API key from a plugin user-config value named `api_key`. The key is stored in the system keychain (or `~/.claude/.credentials.json` on systems without a keychain), so it is not written to your `settings.json` and is not synced to git.
+Breeth connects with your Breeth account. There is no key to paste.
 
-There are two ways to set or update the key.
+## Sign in
 
-## Option 1: re-run the plugin's configuration prompt (recommended)
+1. Run `/mcp`.
+2. Pick **breeth** from the list and choose to sign in.
+3. Your browser opens Breeth. Sign in if asked, then approve the connection.
+4. Back in Claude Code, Breeth shows as connected.
 
-Run:
+Claude Code keeps the sign-in and refreshes it on its own, so you do this once per machine.
 
-```
-/plugin
-```
+Claude now acts as you in Breeth, with your access in each space. It can read your private My Space and the team spaces you're in, and nothing else.
 
-Open the Breeth plugin from the list, then choose "Configure" (or the equivalent option in your Claude Code version). Paste the API key when prompted. Claude Code will store the value in the keychain and the MCP server will pick it up on the next session.
+## Check it worked
 
-If your build of Claude Code does not show a "Configure" option, disable then re-enable the plugin from the `/plugin` menu. The user-config prompt fires on enable.
+Ask Claude:
 
-## Option 2: set the environment variable manually
+> Which Breeth spaces am I in?
 
-If you prefer to manage the key yourself, export it before starting Claude Code:
+Claude should list your spaces and what you can do in each.
 
-```bash
-export CLAUDE_PLUGIN_OPTION_API_KEY="ck_live_..."
-claude
-```
+## Sign out or switch account
 
-Claude Code exports every `userConfig` value into the plugin subprocess as `CLAUDE_PLUGIN_OPTION_<KEY>`, so the MCP server sees the value. Note: this overrides the keychain value only for the current shell.
+Run `/mcp`, pick **breeth**, and clear its sign-in, then sign in again. You can also remove the connection from Breeth: open https://www.thebreeth.com/app, go to **Connect your AI**, and choose **Disconnect** next to Claude Code.
 
-## Verify it worked
+## No account yet
 
-After setting the key, in a new Claude Code session ask:
-
-> What MCP tools do you have from Breeth?
-
-Claude should list the tools exposed by `mcp.thebreeth.com`. If it does not, run `claude --debug` and look for `breeth` in the MCP server startup logs.
-
-## Get an API key
-
-If you do not have one yet, sign up at https://thebreeth.com and copy the key from your dashboard. Keys start with `ck_live_`.
+Sign up at https://thebreeth.com. It's free to start.

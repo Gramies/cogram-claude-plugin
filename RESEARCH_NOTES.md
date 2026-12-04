@@ -94,3 +94,8 @@ Or pin to a ref:
 - The `mcp-remote` shim (`npm:mcp-remote`) is what users currently run for Claude Desktop. Confirmed it works for streamable HTTP MCP servers. We assume it works the same way under Claude Code's plugin MCP loader. If Claude Code grows native remote-MCP support (so we can drop the `npx mcp-remote` shim and just point at the URL directly), switch to that.
 - Plugin slash command namespacing: the skills doc documents `plugin-name:skill-name`. The commands reference does not explicitly state the form. We are assuming the user will type `/breeth-login` (since the plugin namespace is "breeth") and Claude Code resolves to `breeth:breeth-login`. If users have to type the fully qualified form, the README needs updating.
 - There is no public "central marketplace submission" process documented in the marketplace spec. Anthropic operates its own marketplaces (`anthropic-marketplace`, `claude-plugins-official`) and reserves those names. Third parties distribute by sharing their own GitHub repo URL. See `SUBMISSION.md`.
+
+## Resolved 5 Dec 2026
+
+- Claude Code supports remote servers natively: the plugin now declares `{"type": "http", "url": "https://mcp.thebreeth.com/mcp"}` and signs in with OAuth through `/mcp`. `userConfig.api_key` and the `npx mcp-remote` shim are gone.
+- Plugin commands are namespaced: `/breeth:breeth-login`, `/breeth:breeth-help` (per https://code.claude.com/docs/en/plugins/components.md).

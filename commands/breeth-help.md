@@ -5,38 +5,44 @@ disable-model-invocation: true
 
 # Breeth for Claude Code
 
-Breeth is a memory layer that lets Claude store and recall context across sessions. This plugin wires the hosted Breeth MCP server into your Claude Code session.
+Breeth is shared memory for your team's AI. Everyone has a private My Space; team spaces hold what the team has agreed, each decision kept with the reason behind it.
 
-## What you can do
+## Get started
 
-Once the plugin is installed and your API key is configured, Claude can:
+1. Run `/breeth:breeth-login` and follow the steps to sign in with your Breeth account.
+2. Ask: "What did we decide about staging deploys, and why?"
 
-- Write episodes (decisions, preferences, facts) to your Breeth project so they persist across sessions.
-- Retrieve relevant memories on demand by querying Breeth with a natural-language prompt.
-- Surface profile and knot information that Breeth derives from your prior episodes.
+## What Claude can do
 
-The exact tool list is exposed by the MCP server at `https://mcp.thebreeth.com/mcp`. Ask Claude "what Breeth tools do you have?" to see the live list.
+| Tool | When Claude uses it |
+|---|---|
+| `recall` | You ask what was decided, or about a person, project or topic. Searches My Space and every team space you can read |
+| `my_spaces` | You ask which spaces you're in, or a space name is unclear |
+| `drafts` | You ask what's waiting for your review |
+| `save` | "Remember that…". Goes to your private My Space |
+| `propose` | Something the team should know or follow. Becomes a draft, with its why, for a Lead to approve |
+| `decide` | You approve or reject a draft (if you're allowed to in that space) |
+| `forget` | "Forget that". Removes a note or fact you saved |
 
-## Quick start
+Two Breeth commands also show up in Claude Code's `/` menu:
 
-1. Sign up at https://thebreeth.com and grab your API key (starts with `ck_live_`).
-2. Run `/breeth-login` in Claude Code and follow the prompts.
-3. Try a query: "Recall what you know about my hiring preferences from Breeth."
+- **breeth-capture**: paste meeting notes or a chat and Claude proposes each decision to the right team space.
+- **breeth-catch-up**: what changed in your spaces and what waits for you.
 
-## Useful commands
+## Commands from this plugin
 
-- `/breeth-login` — configure or rotate your Breeth API key.
-- `/breeth-help` — show this help.
-- `/plugin` — open the Claude Code plugin manager (enable, disable, configure, update).
+- `/breeth:breeth-login`: sign in, sign out or switch account.
+- `/breeth:breeth-help`: this help.
 
 ## Troubleshooting
 
-- Plugin tools do not appear: run `claude --debug` and look for `breeth` in the startup logs. The most common cause is a missing or invalid API key.
-- 401 Unauthorized: the key has been revoked or copied incorrectly. Rotate it from your Breeth dashboard and run `/breeth-login` again.
-- `npx mcp-remote` not found: install Node.js 18 or later. The plugin shells out to `npx` to run the remote-MCP shim.
+- Breeth tools don't appear: run `/mcp` and check **breeth** is connected. If it asks you to sign in, do that.
+- "unauthorized": your sign-in was removed or expired. Run `/mcp`, pick **breeth**, sign in again.
+- "spaces_off": team spaces aren't switched on for your workspace yet. `save` and `recall` still work.
+- Anything else: run `claude --debug` and look for `breeth`, or write to support@thebreeth.com.
 
 ## Links
 
 - Product: https://thebreeth.com
-- Docs: https://docs.thebreeth.com
+- Docs: https://docs.thebreeth.com/docs/mcp/tools
 - Plugin source: https://github.com/Gramies/cogram-claude-plugin
