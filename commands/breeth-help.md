@@ -38,7 +38,6 @@ Two Breeth commands also show up in Claude Code's `/` menu:
 
 - Breeth tools don't appear: run `/mcp` and check **breeth** is connected. If it asks you to sign in, do that.
 - "unauthorized": your sign-in was removed or expired. Run `/mcp`, pick **breeth**, sign in again.
-- "spaces_off": team spaces aren't switched on for your workspace yet. `save` and `recall` still work.
 - Anything else: run `claude --debug` and look for `breeth`, or write to support@thebreeth.com.
 
 ## Links

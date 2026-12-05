@@ -69,7 +69,6 @@ Claude Code recent enough to support plugins and remote HTTP MCP servers. See th
 | --- | --- | --- |
 | Breeth tools don't appear | Not signed in | Run `/mcp`, pick **breeth**, sign in |
 | `unauthorized` | Sign-in removed or expired | Run `/mcp` and sign in again |
-| `spaces_off` | Team spaces not switched on for your workspace | `save` and `recall` still work; ask your Admin |
 
 Run `claude --debug` to see MCP connection output.
 
